@@ -45,9 +45,9 @@ export function generateEventId() {
  */
 export async function hashUserData(data) {
   if (!data) return null;
-  
+
   const normalizedData = String(data).toLowerCase().trim();
-  
+
   if (typeof crypto !== 'undefined' && crypto.subtle) {
     const encoder = new TextEncoder();
     const dataBuffer = encoder.encode(normalizedData);
@@ -55,7 +55,7 @@ export async function hashUserData(data) {
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
   }
-  
+
   // Return normalized but unhashed if crypto not available
   console.warn('[Meta Pixel] crypto.subtle not available for hashing');
   return null;
@@ -100,9 +100,9 @@ export function initMetaPixel() {
   }
 
   // Facebook Pixel base code
-  (function(f, b, e, v, n, t, s) {
+  (function (f, b, e, v, n, t, s) {
     if (f.fbq) return;
-    n = f.fbq = function() {
+    n = f.fbq = function () {
       n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
     };
     if (!f._fbq) f._fbq = n;
@@ -146,7 +146,7 @@ export function trackPixelEvent(eventName, eventData = {}, eventId = null) {
   }
 
   const eventID = eventId || generateEventId();
-  
+
   // Add event ID for deduplication with CAPI
   const enhancedData = {
     ...eventData,
@@ -185,7 +185,7 @@ export function trackPixelEvent(eventName, eventData = {}, eventId = null) {
 export async function sendServerEvent(eventName, eventData = {}, eventId, userData = {}) {
   try {
     const browserData = getBrowserUserData();
-    
+
     const payload = {
       event_name: eventName,
       event_id: eventId,
@@ -204,7 +204,7 @@ export async function sendServerEvent(eventName, eventData = {}, eventId, userDa
       payload.test_event_code = META_PIXEL_CONFIG.testEventCode;
     }
 
-    const response = await fetch(`${API_BASE}/api/meta/events`, {
+    const response = await fetch(`${API_BASE}/meta/events`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
