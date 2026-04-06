@@ -150,7 +150,7 @@ function PaymentPage() {
             
             {checkoutData.totalAmount > 0 && (
               <p className="text-sm font-semibold text-gray-800 mt-2">
-                Total: LKR {checkoutData.totalAmount.toFixed(2)}
+                Total: $ {checkoutData.totalAmount.toFixed(2)}
               </p>
             )}
           </div>

@@ -203,7 +203,7 @@ const ProductDetails = ({ bookId, bookSlug }) => {
         <div className="w-full md:w-2/3 lg:w-3/4">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 text-gray-800">{book.name || 'Untitled Book'}</h1>
           <p className="text-sm sm:text-lg text-gray-600 mb-2 sm:mb-4">BY {book.author || 'Unknown Author'}</p>
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-2 sm:mb-3">LKR {book.price ? book.price.toFixed(2) : 'N/A'}</p>
+          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-2 sm:mb-3">$ {book.price ? book.price.toFixed(2) : 'N/A'}</p>
           <p className="text-sm sm:text-base text-gray-700 mb-4 sm:mb-5">Available In Stock : {book.isAvailable ? 'Yes' : 'No'} {book.quantityAvailable ? `(${book.quantityAvailable} items)` : ''}</p>
 
           {/* Tab Section: Adjusting font sizes for responsiveness */}

@@ -272,7 +272,7 @@ export async function trackViewContent(product) {
     content_name: product.name,
     content_category: product.category,
     value: parseFloat(product.price) || 0,
-    currency: product.currency || 'LKR',
+    currency: product.currency || 'USD',
   };
 
   return trackEvent('ViewContent', eventData);
@@ -289,7 +289,7 @@ export async function trackAddToCart(product, quantity = 1) {
     content_ids: [product.id],
     content_name: product.name,
     value: parseFloat(product.price) * quantity || 0,
-    currency: product.currency || 'LKR',
+    currency: product.currency || 'USD',
     contents: [{
       id: product.id,
       quantity,
@@ -318,7 +318,7 @@ export async function trackInitiateCheckout(cartItems, totalValue) {
     contents,
     num_items: cartItems.length,
     value: parseFloat(totalValue) || 0,
-    currency: 'LKR',
+    currency: 'USD',
   };
 
   return trackEvent('InitiateCheckout', eventData);
@@ -331,7 +331,7 @@ export async function trackInitiateCheckout(cartItems, totalValue) {
 export async function trackAddPaymentInfo(totalValue) {
   const eventData = {
     value: parseFloat(totalValue) || 0,
-    currency: 'LKR',
+    currency: 'USD',
   };
 
   return trackEvent('AddPaymentInfo', eventData);
@@ -355,7 +355,7 @@ export async function trackPurchase(order, items) {
     content_ids: contentIds,
     contents,
     value: parseFloat(order.totalAmount || order.amount) || 0,
-    currency: order.currency || 'LKR',
+    currency: order.currency || 'USD',
     order_id: order.orderId || order.id,
     num_items: items.length,
   };

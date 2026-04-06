@@ -125,7 +125,7 @@ const Card = ({ book, onCardClick, onAddToCart }) => {
         <h3 className="text-base font-semibold text-gray-900 line-clamp-2">{book.title || "Untitled Book"}</h3>
         <p className="text-sm text-gray-600">{book.author || "Unknown Author"}</p>
         <div className="flex items-center justify-between mt-1">
-          <span className="text-xs font-semibold text-sky-700">{book.price ? `LKR ${book.price.toFixed(2)}` : "Free"}</span>
+          <span className="text-xs font-semibold text-sky-700">{book.price ? `$ ${book.price.toFixed(2)}` : "Free"}</span>
          
         </div>
       </div>

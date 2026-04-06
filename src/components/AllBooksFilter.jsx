@@ -147,8 +147,8 @@ export const AllBooksFilter = ({ onClose, onApplyFilters, initialFilters = {}, g
                 {isPriceOpen && (
                     <div id="price-section-books" className="mt-3 px-1">
                         <div className="flex justify-between text-sm text-black mb-3">
-                            <span>LKR {priceRange[0]}</span>
-                            <span>LKR {priceRange[1]}</span>
+                            <span>$ {priceRange[0]}</span>
+                            <span>$ {priceRange[1]}</span>
                         </div>
                         <Range
                             values={priceRange}
@@ -383,8 +383,8 @@ export const PremiumAccountFilter = ({ onClose, onApplyFilters }) => {
         {isPriceOpen && (
           <div id="price-section-accounts" className="mt-3 px-1">
             <div className="flex justify-between text-sm text-black mb-3">
-              <span>LKR {priceRange[0]}</span>
-              <span>LKR {priceRange[1]}</span>
+              <span>$ {priceRange[0]}</span>
+              <span>$ {priceRange[1]}</span>
             </div>
             <Range
               values={priceRange}

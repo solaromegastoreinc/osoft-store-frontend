@@ -55,7 +55,7 @@ function ThankYouPage() {
                     orderId: checkoutData.orderId,
                     email: checkoutData.email,
                     totalAmount: checkoutData.totalAmount || 0,
-                    currency: 'LKR',
+                    currency: 'USD',
                 };
 
                 // Build items array for tracking
@@ -150,7 +150,7 @@ function ThankYouPage() {
                                 <p><span className="font-medium">Order ID:</span> {checkoutData.orderId}</p>
                                 <p><span className="font-medium">Email:</span> {checkoutData.email}</p>
                                 {checkoutData.totalAmount > 0 && (
-                                    <p><span className="font-medium">Total:</span> LKR {checkoutData.totalAmount.toFixed(2)}</p>
+                                    <p><span className="font-medium">Total:</span> $ {checkoutData.totalAmount.toFixed(2)}</p>
                                 )}
                             </div>
                         </div>

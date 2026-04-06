@@ -31,7 +31,7 @@ export function useTrackViewContent(product, enabled = true) {
                 name: product.name || product.title,
                 price: product.price,
                 category: product.category || product.genre,
-                currency: 'LKR',
+                currency: 'USD',
             });
             hasTracked.current = true;
         }
@@ -58,7 +58,7 @@ export function useTrackAddToCart() {
             id: product.id || product._id,
             name: product.name || product.title,
             price: product.price,
-            currency: 'LKR',
+            currency: 'USD',
         }, quantity);
     }, [trackAddToCart]);
 }
