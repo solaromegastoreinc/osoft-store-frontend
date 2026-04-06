@@ -7,13 +7,24 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useCart from '../hooks/useCart';
+import { useTrackViewContent, useTrackAddToCart } from '../lib/meta';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; // Your API base URL
 
 
 const PremiumProductDetails = () => {
-  
   const { addOrUpdateItem } = useCart();
+  const trackAddToCart = useTrackAddToCart();
+
+  // Track page view
+  useTrackViewContent(product ? {
+    id: product._id,
+    name: product.name,
+    price: product.price,
+    category: product.type || 'Premium Account',
+    currency: 'USD'
+  } : null, !loading && !error && product != null);
+
   const handleAddToCart = () => {
     if (!product) return;
     
@@ -23,6 +34,14 @@ const PremiumProductDetails = () => {
       price: product.price,
       thumbnailUrl: product.thumbnailUrl,
       type: 'premium_account'
+    }, 1);
+
+    trackAddToCart({
+      id: product._id,
+      name: product.name,
+      price: product.price,
+      category: product.type || 'Premium Account',
+      currency: 'USD'
     }, 1);
   };
   const { id } = useParams(); // Gets the 'id' parameter from the URL
