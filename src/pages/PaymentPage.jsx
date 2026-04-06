@@ -44,19 +44,16 @@ function PaymentPage() {
         const beginResponse = await checkoutService.beginCheckout({
           email: checkoutData.email,
           items: checkoutData.items,
-          paymentSessionId: generateUUID()
         });
+
+        if (beginResponse.url) {
+            // Redirect to Stripe Checkout
+            window.location.href = beginResponse.url;
+            return;
+        }
 
         sessionId = beginResponse.sessionId;
         orderId = beginResponse.orderId;
-        
-        updateCheckoutData({
-          sessionId,
-          orderId,
-          totalAmount: beginResponse.amount
-        });
-
-        console.log('Order created:', { sessionId, orderId });
       }
 
       // Step 2: Complete the payment (demo)
@@ -161,27 +158,15 @@ function PaymentPage() {
             </div>
           )}
 
-          <p className="text-gray-600 mb-6">
-            This is a demo payment page. Click "Payment Success" to test the delivery system.
-            Your order will be processed and delivered via email.
-          </p>
-          
           <div className="flex flex-col space-y-4">
             <button
               onClick={handlePaymentSuccess}
               disabled={loading}
-              className="w-full bg-green-500 text-white py-3 rounded-lg font-semibold text-lg hover:bg-green-600 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-[#635BFF] text-white py-3 rounded-lg font-semibold text-lg hover:bg-[#524BCC] transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Processing...' : '✅ Payment Success (Demo)'}
+              {loading ? 'Processing...' : '💳 Pay with Stripe'}
             </button>
-            
-            <button
-              onClick={handlePaymentFailed}
-              disabled={loading}
-              className="w-full bg-red-500 text-white py-3 rounded-lg font-semibold text-lg hover:bg-red-600 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              ❌ Payment Failed (Demo)
-            </button>
+            <p className="text-sm text-gray-500 mt-2">You will be redirected to Stripe's secure checkout page.</p>
           </div>
           
           {/* Debug info - remove in production */}
