@@ -56,6 +56,9 @@ function ThankYouPage() {
                     email: checkoutData.email,
                     totalAmount: checkoutData.totalAmount || 0,
                     currency: 'USD',
+                    firstName: user?.firstName || '',
+                    lastName: user?.lastName || '',
+                    phone: user?.phone || '',
                 };
 
                 // Build items array for tracking

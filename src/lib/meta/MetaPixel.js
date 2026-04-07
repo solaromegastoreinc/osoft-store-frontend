@@ -360,10 +360,20 @@ export async function trackPurchase(order, items) {
     num_items: items.length,
   };
 
-  // For purchase, we might have user data
+  // For purchase, pass plaintext user data directly to the backend.
+  // The backend's CAPI utility will automatically SHA-256 hash it exactly once before sending to Meta.
   const userData = {};
   if (order.email) {
-    userData.em = await hashUserData(order.email);
+    userData.email = order.email;
+  }
+  if (order.firstName) {
+    userData.firstName = order.firstName;
+  }
+  if (order.lastName) {
+    userData.lastName = order.lastName;
+  }
+  if (order.phone) {
+    userData.phone = order.phone;
   }
 
   return trackEvent('Purchase', eventData, userData);
