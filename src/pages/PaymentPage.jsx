@@ -6,6 +6,7 @@ import { checkoutService } from '../services/checkoutService';
 import useCart from '../hooks/useCart';
 import { useState, useEffect, useRef } from 'react';
 import { useMeta } from '../lib/meta';
+import { PaymentLogosRow } from '../components/PaymentLogos';
 
 // Helper function to generate UUID (more compatible than crypto.randomUUID())
 const generateUUID = () => {
@@ -15,29 +16,6 @@ const generateUUID = () => {
     return v.toString(16);
   });
 };
-
-const PAYMENT_LOGOS = [
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/2560px-Visa.svg.png',
-    alt: 'Visa',
-    bgColor: '#1a1f71',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/800px-Mastercard-logo.svg.png',
-    alt: 'Mastercard',
-    bgColor: '#ffffff',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/800px-American_Express_logo_%282018%29.svg.png',
-    alt: 'American Express',
-    bgColor: '#007bc1',
-  },
-  {
-    src: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg',
-    alt: 'Stripe',
-    bgColor: '#635bff',
-  },
-];
 
 function PaymentPage() {
   const navigate = useNavigate();
@@ -167,21 +145,7 @@ function PaymentPage() {
           {/* Accepted Payment Methods */}
           <div className="mb-6">
             <p className="text-xs text-gray-500 mb-2 uppercase tracking-wide font-semibold">Accepted Payment Methods</p>
-            <div className="flex items-center justify-center gap-2 flex-wrap">
-              {PAYMENT_LOGOS.map((logo) => (
-                <div
-                  key={logo.alt}
-                  className="flex items-center justify-center rounded px-2 py-1 border border-gray-200"
-                  style={{ backgroundColor: logo.bgColor, minWidth: '52px', height: '32px' }}
-                >
-                  <img
-                    src={logo.src}
-                    alt={logo.alt}
-                    className="max-h-5 max-w-[48px] object-contain"
-                  />
-                </div>
-              ))}
-            </div>
+            <PaymentLogosRow className="justify-center" />
           </div>
           
           {/* Order Summary */}

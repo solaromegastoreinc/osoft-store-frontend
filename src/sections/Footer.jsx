@@ -1,5 +1,6 @@
 import { Typography } from "@material-tailwind/react";
 import { Link } from 'react-router-dom';
+import { PaymentLogosRow } from '../components/PaymentLogos';
 
 const gotoContactUs = () => {
   navigate('/contactus');
@@ -32,28 +33,6 @@ const footerContent = {
   },
   weAccept: {
     title: "We Accept",
-    paymentMethods: [
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/2560px-Visa.svg.png",
-        alt: "Visa",
-        bg: "#1a1f71",
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/800px-Mastercard-logo.svg.png",
-        alt: "Mastercard",
-        bg: "#ffffff",
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/800px-American_Express_logo_%282018%29.svg.png",
-        alt: "American Express",
-        bg: "#007bc1",
-      },
-      {
-        src: "https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg",
-        alt: "Stripe",
-        bg: "#635bff",
-      },
-    ],
   },
 };
 
@@ -113,22 +92,7 @@ export function FooterWithSitemap() {
           <Typography variant="h6" className="mb-4 font-bold">
             {footerContent.weAccept.title}
           </Typography>
-          <div className="flex flex-wrap gap-2">
-            {footerContent.weAccept.paymentMethods.map((method, methodIdx) => (
-              <div
-                key={methodIdx}
-                className="flex items-center justify-center rounded px-2 py-1 border border-gray-700"
-                style={{ backgroundColor: method.bg, minWidth: '52px', height: '32px' }}
-                title={method.alt}
-              >
-                <img
-                  src={method.src}
-                  alt={method.alt}
-                  className="max-h-5 max-w-[48px] object-contain"
-                />
-              </div>
-            ))}
-          </div>
+          <PaymentLogosRow />
         </div>
       </div>
 
