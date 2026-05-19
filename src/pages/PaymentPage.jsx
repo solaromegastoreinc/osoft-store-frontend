@@ -4,7 +4,8 @@ import { FooterWithSitemap } from '../sections/Footer';
 import { useCheckout } from '../context/CheckoutContext';
 import { checkoutService } from '../services/checkoutService';
 import useCart from '../hooks/useCart';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { useMeta } from '../lib/meta';
 
 // Helper function to generate UUID (more compatible than crypto.randomUUID())
 const generateUUID = () => {
@@ -15,12 +16,39 @@ const generateUUID = () => {
   });
 };
 
+const PAYMENT_LOGOS = [
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/2560px-Visa.svg.png',
+    alt: 'Visa',
+    bgColor: '#1a1f71',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/800px-Mastercard-logo.svg.png',
+    alt: 'Mastercard',
+    bgColor: '#ffffff',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/800px-American_Express_logo_%282018%29.svg.png',
+    alt: 'American Express',
+    bgColor: '#007bc1',
+  },
+  {
+    src: 'https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg',
+    alt: 'Stripe',
+    bgColor: '#635bff',
+  },
+];
+
 function PaymentPage() {
   const navigate = useNavigate();
   const { checkoutData, updateCheckoutData } = useCheckout();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { clearCart } = useCart(); 
+  const { clearCart } = useCart();
+
+  // Meta tracking
+  const { trackAddPaymentInfo, isInitialized } = useMeta();
+  const paymentInfoTracked = useRef(false);
 
   // If no checkout data, redirect to cart
   useEffect(() => {
@@ -29,6 +57,15 @@ function PaymentPage() {
       navigate('/cart');
     }
   }, [checkoutData, navigate]);
+
+  // Track AddPaymentInfo when user reaches the payment page
+  useEffect(() => {
+    if (isInitialized && !paymentInfoTracked.current && checkoutData.totalAmount >= 0) {
+      paymentInfoTracked.current = true;
+      trackAddPaymentInfo(checkoutData.totalAmount || 0);
+      console.log('[Meta] AddPaymentInfo event tracked');
+    }
+  }, [isInitialized, checkoutData.totalAmount, trackAddPaymentInfo]);
 
   const handlePaymentSuccess = async () => {
     try {
@@ -126,6 +163,26 @@ function PaymentPage() {
 
         <div className="bg-white p-6 rounded-lg shadow-md max-w-md mx-auto text-center">
           <h2 className="text-2xl font-bold mb-4 text-gray-800">Payment Information</h2>
+
+          {/* Accepted Payment Methods */}
+          <div className="mb-6">
+            <p className="text-xs text-gray-500 mb-2 uppercase tracking-wide font-semibold">Accepted Payment Methods</p>
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              {PAYMENT_LOGOS.map((logo) => (
+                <div
+                  key={logo.alt}
+                  className="flex items-center justify-center rounded px-2 py-1 border border-gray-200"
+                  style={{ backgroundColor: logo.bgColor, minWidth: '52px', height: '32px' }}
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    className="max-h-5 max-w-[48px] object-contain"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
           
           {/* Order Summary */}
           <div className="mb-6 text-left">

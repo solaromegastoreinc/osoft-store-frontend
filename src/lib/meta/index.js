@@ -15,11 +15,13 @@
 export {
     generateEventId,
     getBrowserUserData,
+    getExternalId,
     getPixelConfig,
     hashUserData,
     initMetaPixel,
     isPixelInitialized,
     sendServerEvent,
+    setExternalId,
     // E-commerce tracking
     trackAddPaymentInfo,
     trackAddToCart,

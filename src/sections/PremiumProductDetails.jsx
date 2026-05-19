@@ -13,7 +13,15 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL; // Your API base URL
 
 
 const PremiumProductDetails = () => {
+  const { id } = useParams(); // Gets the 'id' parameter from the URL
+  const navigate = useNavigate();
   const { addOrUpdateItem } = useCart();
+
+  const [product, setProduct] = useState(null); // Renamed from 'book' to 'product' for clarity
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [activeTab, setActiveTab] = useState('description');
+
   const trackAddToCart = useTrackAddToCart();
 
   // Track page view
@@ -44,13 +52,6 @@ const PremiumProductDetails = () => {
       currency: 'USD'
     }, 1);
   };
-  const { id } = useParams(); // Gets the 'id' parameter from the URL
-  const navigate = useNavigate();
-
-  const [product, setProduct] = useState(null); // Renamed from 'book' to 'product' for clarity
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [activeTab, setActiveTab] = useState('description');
 
   useEffect(() => {
     const fetchPremiumProductDetails = async () => {

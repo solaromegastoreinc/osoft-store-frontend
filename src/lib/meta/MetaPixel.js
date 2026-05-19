@@ -62,14 +62,49 @@ export async function hashUserData(data) {
 }
 
 /**
+ * Get stored external ID (your internal user ID) from localStorage
+ * Set this after login via setExternalId() to improve CAPI match quality
+ * @returns {string|null} Stored external user ID
+ */
+export function getExternalId() {
+  try {
+    return localStorage.getItem('meta_external_id') || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Store user's internal ID for CAPI match quality improvement
+ * Call this after a successful login or registration
+ * @param {string} userId - Your system's user ID (e.g., MongoDB _id)
+ */
+export function setExternalId(userId) {
+  try {
+    if (userId) {
+      localStorage.setItem('meta_external_id', String(userId));
+    }
+  } catch {
+    // localStorage not available
+  }
+}
+
+/**
  * Get browser-extracted user data for enhanced matching
+ * Includes fbc, fbp, fb_login_id and external_id for CAPI user_data
+ * - fbc:         Facebook click ID (from _fbc cookie)
+ * - fbp:         Facebook browser ID (from _fbp cookie)
+ * - fb_login_id: Facebook Login user ID (from _fb_login_id cookie, if FB Login is used)
+ * - external_id: Your internal user ID (stored via setExternalId() after login)
  * @returns {Object} Browser-extracted user parameters
  */
 export function getBrowserUserData() {
   return {
     client_user_agent: navigator.userAgent,
-    fbc: getCookie('_fbc') || null, // Click ID cookie
-    fbp: getCookie('_fbp') || null, // Browser ID cookie
+    fbc: getCookie('_fbc') || null,          // Click ID cookie
+    fbp: getCookie('_fbp') || null,          // Browser ID cookie
+    fb_login_id: getCookie('_fb_login_id') || null, // Facebook Login ID (if available)
+    external_id: getExternalId(),            // Internal user ID for match quality
   };
 }
 
