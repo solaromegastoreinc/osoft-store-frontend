@@ -5,6 +5,8 @@ import { useCheckout } from '../context/CheckoutContext';
 import useCart from '../hooks/useCart';
 // Meta tracking hook for checkout events
 import { useTrackCheckout } from '../lib/meta';
+// GTM tracking hook
+import { useGTM } from '../lib/gtm';
 
 // Main App component (or your main component where this CartPage will be rendered)
 export default function CartComponent() {
@@ -23,6 +25,8 @@ function CartPage() {
 
   // Meta tracking for checkout events
   const { initiateCheckout } = useTrackCheckout();
+  // GTM tracking
+  const { trackAddToCart, trackRemoveFromCart, trackBeginCheckout } = useGTM();
 
   // Sample cart items. In a real application, this would come from a global state or fetched from a database.
   // Each item includes a unique ID, image, title, author, price, and initial quantity.
@@ -59,6 +63,16 @@ function CartPage() {
     // persist (hook handles guest vs auth)
     try {
       await setItemQuantity(id, currentItem.quantity + 1);
+      // Track add to cart with GTM
+      const item = cartItems.find(i => i.id === id);
+      if (item) {
+        trackAddToCart({
+          id: item.id,
+          name: item.title,
+          price: item.price,
+          category: 'E-books'
+        }, 1);
+      }
     } catch (err) {
       // rollback on failure
       console.error('increase qty failed', err);
@@ -77,6 +91,18 @@ function CartPage() {
 
     try {
       await setItemQuantity(id, next);
+      // Track remove from cart with GTM (when decreasing from >1 to 1)
+      if (currentItem.quantity > 1) {
+        const item = cartItems.find(i => i.id === id);
+        if (item) {
+          trackRemoveFromCart({
+            id: item.id,
+            name: item.title,
+            price: item.price,
+            category: 'E-books'
+          }, 1);
+        }
+      }
     } catch (err) {
       console.error('decrease qty failed', err);
       // rollback:
@@ -87,11 +113,21 @@ function CartPage() {
   // Remove with optimistic UI
   const handleRemove = async (id) => {
     const snapshot = [...cart]; // keep snapshot for rollback
+    const item = cartItems.find(i => i.id === id);
     // optimistic remove
     setCart(prev => prev.filter(i => i.id !== id));
 
     try {
       await removeItem(id);
+      // Track remove from cart with GTM
+      if (item) {
+        trackRemoveFromCart({
+          id: item.id,
+          name: item.title,
+          price: item.price,
+          category: 'E-books'
+        }, item.quantity);
+      }
     } catch (err) {
       console.error('remove item failed', err);
       // rollback
@@ -126,6 +162,18 @@ function CartPage() {
 
     // Track InitiateCheckout event with Meta
     initiateCheckout(cartItems, total);
+
+    // Track begin_checkout with GTM
+    trackBeginCheckout(
+      cartItems.map(item => ({
+        id: item.id,
+        name: item.title,
+        price: item.price,
+        quantity: item.quantity,
+        category: 'E-books'
+      })),
+      total
+    );
 
     navigate('/checkout'); // Navigate to the Checkout Details page
   };

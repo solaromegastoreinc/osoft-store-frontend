@@ -6,6 +6,7 @@ import { checkoutService } from '../services/checkoutService';
 import useCart from '../hooks/useCart';
 import { useState, useEffect, useRef } from 'react';
 import { useMeta } from '../lib/meta';
+import { useGTM } from '../lib/gtm';
 import { PaymentLogosRow } from '../components/PaymentLogos';
 
 // Helper function to generate UUID (more compatible than crypto.randomUUID())
@@ -28,6 +29,9 @@ function PaymentPage() {
   const { trackAddPaymentInfo, isInitialized } = useMeta();
   const paymentInfoTracked = useRef(false);
 
+  // GTM tracking
+  const { trackAddPaymentInfo: trackAddPaymentInfoGTM } = useGTM();
+
   // If no checkout data, redirect to cart
   useEffect(() => {
     if (!checkoutData.email || !checkoutData.items.length) {
@@ -42,8 +46,10 @@ function PaymentPage() {
       paymentInfoTracked.current = true;
       trackAddPaymentInfo(checkoutData.totalAmount || 0);
       console.log('[Meta] AddPaymentInfo event tracked');
+      // Track with GTM as well
+      trackAddPaymentInfoGTM(checkoutData.totalAmount || 0, 'stripe');
     }
-  }, [isInitialized, checkoutData.totalAmount, trackAddPaymentInfo]);
+  }, [isInitialized, checkoutData.totalAmount, trackAddPaymentInfo, trackAddPaymentInfoGTM]);
 
   const handlePaymentSuccess = async () => {
     try {

@@ -17,6 +17,7 @@ import PremiumProductPage from './pages/PremiumProductPage'; // Importing the Pr
 import ProductPage from './pages/ProductPage';
 import ProfileSettings from './pages/ProfileSettings';
 import ThankYouPage from './pages/ThankYouPage.jsx';
+import FloatingCheckout from './components/FloatingCheckout';
 
 import { CheckoutProvider } from './context/CheckoutContext';
 
@@ -52,6 +53,8 @@ const App = () => {
       <Route path='/AllPremiumAccounts' element={<AllPremiumAccounts />} />
       <Route path='/admin/*' element={<AdminMainPage />} />
     </Routes>
+    {/* Floating Checkout Button - appears when cart has items */}
+    <FloatingCheckout />
     </CheckoutProvider>
     </>
   )

@@ -8,6 +8,8 @@ import useCart from '../hooks/useCart';
 import axios from 'axios';
 // Meta tracking for Purchase conversion event
 import { useTrackCheckout } from '../lib/meta';
+// GTM tracking
+import { useGTM } from '../lib/gtm';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL;
 
@@ -37,6 +39,9 @@ function ThankYouPage() {
     // Meta Purchase tracking
     const { completePurchase } = useTrackCheckout();
     const purchaseTracked = useRef(false); // Prevent duplicate tracking
+
+    // GTM Purchase tracking
+    const { trackPurchase } = useGTM();
 
     useEffect(() => {
         const initPage = async () => {
@@ -69,9 +74,13 @@ function ThankYouPage() {
                     quantity: item.quantity || 1,
                 }));
 
-                // Fire the Purchase event
+                // Fire the Purchase event with Meta
                 completePurchase(order, items);
                 console.log('[Meta] Purchase event tracked for order:', checkoutData.orderId);
+
+                // Fire the Purchase event with GTM
+                trackPurchase(order, items);
+                console.log('[GTM] Purchase event tracked for order:', checkoutData.orderId);
             }
 
             // Clear the cart after successful payment
