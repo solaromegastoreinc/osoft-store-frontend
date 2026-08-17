@@ -532,38 +532,48 @@ function CheckoutDetailsPage() {
                                     </div>
                                     <button
                                         type="submit"
-                                        className="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2 mb-6"
+                                        className="w-full bg-blue-700 text-white py-3 rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2"
                                     >
                                         Sign In
                                     </button>
                                 </form>
-                                <div className="text-center">
-                                    <p className="text-gray-600 mb-2">
-                                        Don't have an account?{" "}
-                                        <button
-                                            type="button"
-                                            onClick={handleOpenSignupPopup}
-                                            className="text-blue-600 hover:underline font-medium"
-                                        >
-                                            Sign up
-                                        </button>
-                                    </p>
-                                    <p className="text-gray-600 mb-6">
-                                        <button
-                                            type="button"
-                                            onClick={handleOpenForgotPasswordPopup}
-                                            className="text-blue-600 hover:underline font-medium"
-                                        >
-                                            Forgot password?
-                                        </button>
-                                    </p>
-                                    <div className="text-gray-500 font-bold mb-4">OR</div>
+
+                                <div className="text-center mt-4">
+                                    <div className="relative flex py-3 items-center">
+                                        <div className="flex-grow border-t border-gray-200"></div>
+                                        <span className="flex-shrink mx-4 text-gray-500 font-semibold text-xs uppercase tracking-wider">OR</span>
+                                        <div className="flex-grow border-t border-gray-200"></div>
+                                    </div>
+
                                     <button
+                                        type="button"
                                         onClick={handleCheckoutAsGuestClick}
-                                        className="w-full bg-green-500 text-white py-3 rounded-lg font-semibold text-lg hover:bg-green-600 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                                        className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold text-lg hover:bg-green-700 transition-colors duration-200 shadow-md focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
                                     >
                                         Checkout as Guest
                                     </button>
+
+                                    <div className="mt-6 pt-4 border-t border-gray-100 space-y-2">
+                                        <p className="text-gray-600 text-sm">
+                                            Don't have an account?{" "}
+                                            <button
+                                                type="button"
+                                                onClick={handleOpenSignupPopup}
+                                                className="text-blue-600 hover:underline font-semibold"
+                                            >
+                                                Sign up
+                                            </button>
+                                        </p>
+                                        <p className="text-gray-600 text-sm">
+                                            <button
+                                                type="button"
+                                                onClick={handleOpenForgotPasswordPopup}
+                                                className="text-blue-600 hover:underline font-semibold"
+                                            >
+                                                Forgot password?
+                                            </button>
+                                        </p>
+                                    </div>
                                 </div>
                             </>
                         ) : (
