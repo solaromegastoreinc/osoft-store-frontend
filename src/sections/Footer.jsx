@@ -20,10 +20,21 @@ const footerContent = {
   },
   quickLinks: {
     title: "Quick Links",
-    links: [{ name: "Home", path: "/" },
-    { name: "All Books", path: "/AllBooks" },
-    { name: "About Us", path: "/aboutus" },
-    { name: "Contact", path: "/contactus" },],
+    links: [
+      { name: "Home", path: "/" },
+      { name: "All Books", path: "/AllBooks" },
+      { name: "About Us", path: "/aboutus" },
+      { name: "Contact", path: "/contactus" },
+    ],
+  },
+  policies: {
+    title: "Customer Care & Policies",
+    links: [
+      { name: "Privacy Policy", path: "/privacy-policy" },
+      { name: "Refund & Replacement", path: "/refund-policy" },
+      { name: "Terms of Use", path: "/terms-of-use" },
+      { name: "Payment Options", path: "/payment-options" },
+    ],
   },
   contact: {
     title: "Contact",
@@ -41,13 +52,13 @@ const currentYear = new Date().getFullYear();
 export function FooterWithSitemap() {
   return (
     <footer className="w-full bg-black py-12 px-8 text-white">
-      <div className="mx-auto max-w-7xl grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
         {/* Books Section */}
-        <div>
+        <div className="lg:col-span-1">
           <Typography variant="h6" className="mb-4 font-bold">
             {footerContent.books.title}
           </Typography>
-          <Typography variant="small" className="font-normal">
+          <Typography variant="small" className="font-normal text-gray-300">
             {footerContent.books.description}
           </Typography>
         </div>
@@ -57,12 +68,31 @@ export function FooterWithSitemap() {
           <Typography variant="h6" className="mb-4 font-bold">
             {footerContent.quickLinks.title}
           </Typography>
-          <ul className="space-y-1">
+          <ul className="space-y-1.5">
             {footerContent.quickLinks.links.map((link, linkIdx) => (
               <li key={linkIdx}>
                 <Link
-                  to={link.path} // Use `to` prop with the path
-                  className="text-white font-normal inline-block hover:text-blue-500 transition-colors"
+                  to={link.path}
+                  className="text-gray-300 font-normal inline-block hover:text-blue-400 transition-colors text-sm"
+                >
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Policies Section */}
+        <div>
+          <Typography variant="h6" className="mb-4 font-bold">
+            {footerContent.policies.title}
+          </Typography>
+          <ul className="space-y-1.5">
+            {footerContent.policies.links.map((link, linkIdx) => (
+              <li key={linkIdx}>
+                <Link
+                  to={link.path}
+                  className="text-gray-300 font-normal inline-block hover:text-blue-400 transition-colors text-sm"
                 >
                   {link.name}
                 </Link>
@@ -76,10 +106,10 @@ export function FooterWithSitemap() {
           <Typography variant="h6" className="mb-4 font-bold">
             {footerContent.contact.title}
           </Typography>
-          <ul className="space-y-1">
+          <ul className="space-y-1.5">
             {footerContent.contact.details.map((detail, detailIdx) => (
               <li key={detailIdx}>
-                <Typography variant="small" className="font-normal">
+                <Typography variant="small" className="font-normal text-gray-300 text-sm">
                   {detail}
                 </Typography>
               </li>
@@ -93,14 +123,19 @@ export function FooterWithSitemap() {
             {footerContent.weAccept.title}
           </Typography>
           <PaymentLogosRow />
+          <Link
+            to="/payment-options"
+            className="inline-block mt-3 text-xs text-blue-400 hover:underline"
+          >
+            Learn more about payment options →
+          </Link>
         </div>
       </div>
 
-      <div className="mt-12 border-t border-gray-700 pt-6 flex flex-col justify-center items-center"> {/* Changed here */}
-        <Typography variant="small" className="text-center text-white"> {/* Removed mb-4 and md:mb-0 */}
+      <div className="mt-12 border-t border-gray-800 pt-6 flex flex-col justify-center items-center">
+        <Typography variant="small" className="text-center text-gray-400 text-xs">
           &copy; {currentYear} Books. All rights reserved.
         </Typography>
-        {/* Social icons removed as per the reference image */}
       </div>
     </footer>
   );
